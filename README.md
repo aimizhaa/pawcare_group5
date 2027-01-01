@@ -10,7 +10,7 @@ This release contains exactly one importable SQL file:
 
 **`database/pawcare.sql`**
 
-It creates a new MySQL database named **`pawcare_laravel13`**; the included
+It creates a new MySQL database named **`pawcare`**; the included
 `.env` and `.env.example` use that name. The import contains the full current
 schema, original demonstration records (20 catalogue animals), new name/email
 fields, rescue-to-animal linkage and the migration history for both PHP migrations.
