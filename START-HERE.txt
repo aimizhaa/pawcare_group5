@@ -1,0 +1,53 @@
+PAWCARE - LARAVEL 13 - FRESH SETUP
+================================
+
+1. Extract the ZIP into a NEW folder. Open the inner pawcare folder in VS Code.
+   It must contain artisan, composer.json, .env, app, routes and database.
+   Do not copy the old vendor folder, old .env, or old database SQL files.
+
+2. Open XAMPP/Laragon and start MySQL/MariaDB. Start Apache if phpMyAdmin
+   requires it. Export a backup of any earlier PAWCARE database first.
+   In phpMyAdmin, click Import and select database/pawcare.sql ONCE.
+   It creates pawcare_laravel13, a separate database containing the demo data.
+   Do not drop your old database until you have verified the new setup.
+
+3. In the VS Code terminal, check:
+      php -v
+      composer --version
+   PHP must be 8.3 or newer. The PHP executable must support pdo_mysql.
+   If the terminal opens XAMPP PHP 8.2, configure the newer PHP in PATH;
+   you can continue to use XAMPP's MySQL service.
+
+4. The included .env and .env.example already point to pawcare_laravel13.
+   Edit DB_HOST, DB_PORT, DB_USERNAME and DB_PASSWORD only if your MySQL
+   setup uses different settings. Keep DB_DATABASE=pawcare_laravel13.
+
+5. Run these commands one at a time:
+      composer install
+      php artisan key:generate
+      php artisan optimize:clear
+      php artisan --version
+      php artisan migrate:status
+      php artisan serve
+
+   Composer downloads real Laravel 13 dependencies (requires internet).
+   The version command should show Laravel Framework 13.x.
+   Both migrations should already be marked Ran after the fresh import.
+   DO NOT run migrate:fresh, db:seed or reimport the SQL after setup.
+   Generate APP_KEY only on the first setup.
+
+6. Open http://127.0.0.1:8000.
+   Alternatively, after SQL import, double-click RUN-PAWCARE.bat to install
+   dependencies if needed, generate an empty app key and start the server.
+
+STAFF / ADMIN LOGIN (local demo only)
+Use the Staff / admin login link on the customer login page:
+   Admin: admin / 0000
+   Staff: staff / 1111
+
+CUSTOMER
+Choose Register and create an account with your own email and password.
+Google signup/login optional: see README.md. No fixed customer password.
+
+CHANGE DEMO STAFF/ADMIN PASSWORDS BEFORE PUBLIC DEPLOYMENT.
+TEST after setup: see the smoke checklist in README.md.

@@ -1,0 +1,43 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "PAWCARE: Install Laravel 13 dependencies",
+      "type": "shell",
+      "command": "composer",
+      "args": [
+        "install"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "PAWCARE: Laravel serve",
+      "type": "shell",
+      "command": "php",
+      "args": [
+        "artisan",
+        "serve"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "PAWCARE: List Laravel routes",
+      "type": "shell",
+      "command": "php",
+      "args": [
+        "artisan",
+        "route:list"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    }
+  ]
+}
