@@ -30,7 +30,7 @@ It contains no data from an old database on your laptop.
 DB_CONNECTION=mysql
 DB_HOST=127.0.0.1
 DB_PORT=3306
-DB_DATABASE=pawcare_laravel13
+DB_DATABASE=pawcare
 DB_USERNAME=root
 DB_PASSWORD=
 ```
